@@ -18,7 +18,7 @@ Local convolution $\ast$ replaces full dense connectivity on early layers. Witho
 
 Shapes for a batch of images:
 
-- Input: $x \in \mathbb{R}^{N \times C \times H \times W}$ (NCHW)
+- Input: $x \in \mathbb{R}^{N \times C \times H \times W}$ (batch, channels, height, width)
 - After flatten: $\mathbb{R}^{N \times d}$
 - Output logits: $f(x) \in \mathbb{R}^{N \times K}$
 
@@ -66,7 +66,7 @@ Explanation:
 
 ---
 
-## **`Linear`**
+## **The `Linear` Class**
 
 Dense affine map $y = xW + b$ after `Flatten`.
 
@@ -86,7 +86,7 @@ Weights use Kaiming init from `Module.kaiming`.
 
 ---
 
-## **`Flatten`**
+## **The `Flatten` Class**
 
 Merges $(C, H, W)$ into one feature vector per image.
 

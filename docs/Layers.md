@@ -1,6 +1,6 @@
 # **Layers**
 
-Convolution, pooling, and flatten modules for image batches in NCHW layout $(N, C, H, W)$. A `Module` owns learnable `Tensor` parameters; CNN layers extend it.
+Convolution, pooling, and flatten modules for image batches in batch, channels, height, width layout $(N, C, H, W)$. A `Module` owns learnable `Tensor` parameters; CNN layers extend it.
 
 > *`src/Module.java` · `src/Conv2d.java` · `src/MaxPool2d.java` · `src/Flatten.java`*
 
@@ -34,6 +34,8 @@ Flatten merges $(C, H, W)$ into one feature vector per image.
 | `forward()` | Define the forward pass |
 | `apply()` | Calls `forward()` |
 
+### **`parameters()`**
+
 ```java
 public List<Tensor> parameters() {
     List<Tensor> parameters = new ArrayList<>();
@@ -49,9 +51,9 @@ Explanation:
 
 ---
 
-## **`Conv2d`**
+## **The `Conv2d` Class**
 
-Implemented with im2col plus `matmul`:
+Implemented with image to column plus `matmul`:
 
 ```java
 @Override
@@ -82,7 +84,7 @@ Explanation:
 
 ---
 
-## **`MaxPool2d`**
+## **The `MaxPool2d` Class**
 
 ```java
 public MaxPool2d(int kernelSize, int stride) {
@@ -146,11 +148,11 @@ public Tensor forward(Tensor input) {
 }
 ```
 
-Backward routes the upstream gradient only to the argmax index in each window.
+Backward routes the upstream gradient only to the index of the maximum in each window.
 
 ---
 
-## **`Flatten`**
+## **The `Flatten` Class**
 
 ```java
 @Override

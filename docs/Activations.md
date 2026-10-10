@@ -1,6 +1,6 @@
 # **Activations**
 
-Elementwise nonlinearities and softmax over a chosen axis. Each module delegates to the matching `Tensor` op.
+Elementwise nonlinearities and softmax over a chosen axis. Each module delegates to the matching `Tensor` operation.
 
 > *`src/ReLU.java` · `src/Tanh.java` · `src/Sigmoid.java` · `src/Softmax.java`*
 
@@ -30,6 +30,8 @@ Softmax subtracts a max for stability, then `exp` / `sum`.
 
 ## **Modules**
 
+### **`ReLU`**
+
 ```java
 public class ReLU extends Module {
     @Override
@@ -39,7 +41,29 @@ public class ReLU extends Module {
 }
 ```
 
-`Tanh` and `Sigmoid` are the same one-liner onto `input.tanh()` and `input.sigmoid()`.
+### **`Tanh`**
+
+```java
+public class Tanh extends Module {
+    @Override
+    public Tensor forward(Tensor input) {
+        return input.tanh();
+    }
+}
+```
+
+### **`Sigmoid`**
+
+```java
+public class Sigmoid extends Module {
+    @Override
+    public Tensor forward(Tensor input) {
+        return input.sigmoid();
+    }
+}
+```
+
+### **`Softmax`**
 
 ```java
 public class Softmax extends Module {

@@ -36,7 +36,7 @@ public static ImageBatch makeSyntheticMnist(int sampleCount, int seed) {
 }
 ```
 
-Returns `ImageBatch` with `images` in NCHW layout $(N, 1, 28, 28)$ and integer `labels`.
+Returns `ImageBatch` with `images` in batch, channels, height, width layout $(N, 1, 28, 28)$ and integer `labels`.
 
 ### **`loadMnist()`**
 
@@ -53,7 +53,7 @@ Pixels scale to $[0, 1]$. Place files under `data/mnist/` (see [data/mnist/READM
 
 ---
 
-## **Demo**
+## **Demos**
 
 | Script | Model | Target |
 |--------|-------|--------|

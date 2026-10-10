@@ -1,6 +1,6 @@
-# **Neural Network CNN**
+# **Convolutional Neural Network**
 
-**CNN** (Convolutional Neural Network) implemented from scratch with **Java** only. The project covers tensors, reverse mode autograd, backpropagation, Conv2d, MaxPool2d, Flatten, linear layers, activations (ReLU, Tanh, Sigmoid, Softmax), losses (MSE, BCE with logits, Cross Entropy), optimizers (SGD with momentum, Adam), minibatch training, finite difference gradient checks, and a LeNet style demo on synthetic MNIST. No ND4J, DJL, PyTorch, TensorFlow, or JAX.
+**Convolutional Neural Network** implemented from scratch with **Java** only. The project covers tensors, reverse mode autograd, backpropagation, Conv2d, MaxPool2d, Flatten, linear layers, activations (ReLU, Tanh, Sigmoid, Softmax), losses (MSE, BCE with logits, Cross Entropy), optimizers (SGD with momentum, Adam), minibatch training, finite difference gradient checks, and a LeNet style demo on synthetic MNIST. No ND4J, DJL, PyTorch, TensorFlow, or JAX.
 
 > *The repository is organized as an ordered, step by step curriculum. Each step includes math notes and maps to matching source files.*
 
@@ -26,7 +26,7 @@ $$
 
 ### **3. Convolution**
 
-2D convolution in NCHW layout $(N, C, H, W)$:
+2D convolution in batch, channels, height, width layout $(N, C, H, W)$:
 
 $$
 Y[b, c_o, i, j] = \sum_{c_i, u, v} X[b, c_i, i', j'] \cdot W[c_o, c_i, u, v]
@@ -100,7 +100,7 @@ $$
 
 | Step | Topic | Code | Guide |
 |------|-------|------|-------|
-| 01 | Tensors and ops | `src/Tensor.java` | [docs/Tensors.md](docs/Tensors.md) |
+| 01 | Tensors and operations | `src/Tensor.java` | [docs/Tensors.md](docs/Tensors.md) |
 | 02 | Autograd / chain rule | `src/Tensor.java` (`backward`) | [docs/Autograd.md](docs/Autograd.md) |
 | 03 | Gradient checking | `src/Gradcheck.java` | [docs/Gradcheck.md](docs/Gradcheck.md) |
 | 04 | Conv2d, MaxPool2d, Flatten | `src/Conv2d.java` · `src/MaxPool2d.java` · `src/Flatten.java` | [docs/Layers.md](docs/Layers.md) |
@@ -154,12 +154,12 @@ loss.backward();
 ```text
 neural-network-cnn/
 ├── src/
-│   ├── Tensor.java           # Tensor and autograd ops
+│   ├── Tensor.java           # Tensor and autograd operations
 │   ├── Gradcheck.java        # Finite difference checks
 │   ├── Module.java           # Base module and parameter collection
-│   ├── Conv2d.java           # 2D convolution (im2col)
+│   ├── Conv2d.java           # 2D convolution (image to column)
 │   ├── MaxPool2d.java        # Max pooling
-│   ├── Flatten.java          # NCHW to (N, features)
+│   ├── Flatten.java          # batch, channels, height, width to (N, features)
 │   ├── ReLU.java             # Activations
 │   ├── Tanh.java
 │   ├── Sigmoid.java

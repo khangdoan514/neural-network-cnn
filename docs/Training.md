@@ -53,7 +53,7 @@ Multiclass accuracy takes $\arg\max$ over the class axis.
 
 ## **`trainImages()`**
 
-Image batches in NCHW layout with integer class labels.
+Image batches in batch, channels, height, width layout with integer class labels.
 
 ```java
 public static TrainingHistory trainImages(Module model, CrossEntropyLoss lossFunction, Optimizer optimizer, Tensor inputs, int[] targets, int epochs, Integer batchSize, boolean verbose, int logEvery, Random randomGenerator) {
@@ -94,7 +94,7 @@ public static TrainingHistory trainImages(Module model, CrossEntropyLoss lossFun
 Explanation:
 
 1. Shuffle indices once per epoch.
-2. `gatherBatch` slices NCHW images without copying the full dataset.
+2. `gatherBatch` slices batch, channels, height, width images without copying the full dataset.
 3. `accuracyMulticlass` uses `prediction.detach()` so evaluation does not grow the graph.
 4. `TrainingHistory` stores per-epoch mean loss and accuracy.
 
