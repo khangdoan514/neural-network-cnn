@@ -103,7 +103,7 @@ $$
 | 01 | Tensors and operations | `src/Tensor.java` | [docs/Tensors.md](docs/Tensors.md) |
 | 02 | Autograd / chain rule | `src/Tensor.java` (`backward`) | [docs/Autograd.md](docs/Autograd.md) |
 | 03 | Gradient checking | `src/Gradcheck.java` | [docs/Gradcheck.md](docs/Gradcheck.md) |
-| 04 | Conv2d, MaxPool2d, Flatten | `src/Conv2d.java` · `src/MaxPool2d.java` · `src/Flatten.java` | [docs/Layers.md](docs/Layers.md) |
+| 04 | Conv2d, MaxPool2d, Flatten | `src/Conv2d.java`, `src/MaxPool2d.java`, `src/Flatten.java` | [docs/Layers.md](docs/Layers.md) |
 | 05 | Activations | `ReLU`, `Tanh`, `Sigmoid`, `Softmax` | [docs/Activations.md](docs/Activations.md) |
 | 06 | Losses | `MSELoss`, `BCEWithLogitsLoss`, `CrossEntropyLoss` | [docs/Losses.md](docs/Losses.md) |
 | 07 | Optimizers | `src/SGD.java`, `src/Adam.java` | [docs/Optimizers.md](docs/Optimizers.md) |

@@ -2,7 +2,7 @@
 
 Convolution, pooling, and flatten modules for image batches in batch, channels, height, width layout $(N, C, H, W)$. A `Module` owns learnable `Tensor` parameters; CNN layers extend it.
 
-> *`src/Module.java` · `src/Conv2d.java` · `src/MaxPool2d.java` · `src/Flatten.java`*
+> *`src/Module.java`, `src/Conv2d.java`, `src/MaxPool2d.java`, `src/Flatten.java`*
 
 ---
 
@@ -30,7 +30,7 @@ Flatten merges $(C, H, W)$ into one feature vector per image.
 |--------|------|
 | `parameters()` | Collect every `Tensor` with `requiresGrad` on this module |
 | `zeroGrad()` | Zero `.grad` on all parameters |
-| `trainMode()` / `evalMode()` | Toggle training flag |
+| `trainMode()` / `evalMode()` | Toggle the training flag |
 | `forward()` | Define the forward pass |
 | `apply()` | Calls `forward()` |
 

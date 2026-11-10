@@ -2,7 +2,7 @@
 
 Image data helpers and a LeNet style demo that prove the CNN stack works end to end. Data helpers live in `src/Data.java`; runnable scripts live under `examples/`.
 
-> *`src/Data.java` · `examples/TrainMnist.java`*
+> *`src/Data.java`, `examples/TrainMnist.java`*
 
 ---
 

@@ -2,7 +2,7 @@
 
 Stack convolution, pooling, flatten, and linear layers into a classifier. `Sequential` runs modules in order and collects every layer's parameters for the optimizer.
 
-> *`src/Sequential.java` · `src/Linear.java` · `src/Flatten.java`*
+> *`src/Sequential.java`, `src/Linear.java`, `src/Flatten.java`*
 
 ---
 
